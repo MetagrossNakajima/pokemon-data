@@ -6,8 +6,7 @@ root=Path(__file__).resolve().parents[2]
 data = {name: json.loads((root/f'data/v1/{name}.json').read_text()) for name in ['pokemons', 'moves', 'abilities', 'types']}
 data['learnsets'] = json.loads((root/'data/v1/learnset.json').read_text())
 data['typeChart'] = json.loads((root/'data/v1/type-chart.json').read_text())
-assert data['pokemons']['Type:Null'] == data['pokemons']['TypeNull']
-assert data['learnsets']['Type:Null'] == data['learnsets']['TypeNull']
+assert 'TypeNull' in data['pokemons'] and 'Type:Null' not in data['pokemons']
 assert data['moves']['ExpandingForce']['target'] == 'allOpponents'
 assert data['learnsets'].keys()==data['pokemons'].keys()
 for key,p in data['pokemons'].items():

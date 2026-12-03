@@ -29096,26 +29096,5 @@
     "height": 0.8,
     "weight": 10.1,
     "champions": true
-  },
-  "Type:Null": {
-    "pokedex": 772,
-    "formType": "base",
-    "ja": "タイプ：ヌル",
-    "en": "Type: Null",
-    "HP": 95,
-    "Atk": 95,
-    "Def": 95,
-    "Spa": 95,
-    "Spd": 95,
-    "Spe": 59,
-    "types": [
-      "Normal"
-    ],
-    "abilities": [
-      "BattleArmor"
-    ],
-    "height": 1.9,
-    "weight": 120.5,
-    "champions": false
   }
 }

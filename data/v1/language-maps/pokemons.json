@@ -12249,16 +12249,5 @@
   "Meowstic-F-Mega": {
     "ja": "メガニャオニクス（メス）",
     "en": "Meowstic-F-Mega"
-  },
-  "Type:Null": {
-    "ja": "タイプ：ヌル",
-    "en": "Type: Null",
-    "fr": "Type:0",
-    "de": "Typ:Null",
-    "it": "Código Cero",
-    "es": "Tipo Zero",
-    "ko": "타입:널",
-    "zhCn": "属性：空",
-    "zhTw": "屬性：空"
   }
 }

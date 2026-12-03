@@ -139,14 +139,10 @@ for key,p in masters['pokemons'].items():
     assert set(p['types']) <= masters['types'].keys(), key
     if p['champions']:
         assert all(masters['abilities'][a]['description']['en'] for a in p['abilities']), key
-# Existing saved teams still refer to the pre-Champions v1 key.
-masters['pokemons']['Type:Null'] = dict(masters['pokemons']['TypeNull'])
-learnsets['Type:Null'] = list(learnsets['TypeNull'])
 for kind,data in masters.items(): write(ROOT/f'data/v1/{kind}.json',data)
 language_file = ROOT/'data/v1/language-maps/pokemons.json'
 languages = read(language_file)
 languages['Meowstic-F-Mega'] = {lang:masters['pokemons']['Meowstic-F-Mega'][lang] for lang in ['ja','en']}
-languages['Type:Null'] = dict(languages['TypeNull'])
 write(language_file, languages)
 ability_languages = read(ROOT/'data/v1/language-maps/abilities.json')
 ability_languages['WaveShield']['en'] = 'Aura Guard'
