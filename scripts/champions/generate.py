@@ -123,7 +123,10 @@ for key, sid in mapped['moves'].items():
     entry = masters['moves'][key]
     entry['champions'] = move['isNonstandard'] is None
     if not entry['champions']: continue
-    for field,value in [('type',move['type']),('power',move['basePower']),('accuracy',None if move['accuracy'] is True else move['accuracy']),('pp',move['pp']),('category',move['category'].lower()),('target',targets[move['target']]),('contact',bool(move['flags'].get('contact')))]:
+    # v1 consumers use target to offer doubles spread damage; they do not resolve
+    # Showdown's conditional target override under Psychic Terrain.
+    target = 'allOpponents' if key == 'ExpandingForce' else targets[move['target']]
+    for field,value in [('type',move['type']),('power',move['basePower']),('accuracy',None if move['accuracy'] is True else move['accuracy']),('pp',move['pp']),('category',move['category'].lower()),('target',target),('contact',bool(move['flags'].get('contact')))]:
         update('moves',key,field,value)
     if not entry['description']['en']:
         assert key == 'Struggle', f'Missing move description {key}'
@@ -136,10 +139,14 @@ for key,p in masters['pokemons'].items():
     assert set(p['types']) <= masters['types'].keys(), key
     if p['champions']:
         assert all(masters['abilities'][a]['description']['en'] for a in p['abilities']), key
+# Existing saved teams still refer to the pre-Champions v1 key.
+masters['pokemons']['Type:Null'] = dict(masters['pokemons']['TypeNull'])
+learnsets['Type:Null'] = list(learnsets['TypeNull'])
 for kind,data in masters.items(): write(ROOT/f'data/v1/{kind}.json',data)
 language_file = ROOT/'data/v1/language-maps/pokemons.json'
 languages = read(language_file)
 languages['Meowstic-F-Mega'] = {lang:masters['pokemons']['Meowstic-F-Mega'][lang] for lang in ['ja','en']}
+languages['Type:Null'] = dict(languages['TypeNull'])
 write(language_file, languages)
 ability_languages = read(ROOT/'data/v1/language-maps/abilities.json')
 ability_languages['WaveShield']['en'] = 'Aura Guard'

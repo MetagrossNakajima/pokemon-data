@@ -2965,14 +2965,6 @@
   },
   {
     "master": "moves",
-    "key": "ExpandingForce",
-    "field": "target",
-    "before": "allOpponents",
-    "after": "single",
-    "source": "https://github.com/smogon/pokemon-showdown/tree/567c1cedddeaa2f35576005d3bfd526cf4f8a13e/data/mods/champions"
-  },
-  {
-    "master": "moves",
     "key": "WonderRoom",
     "field": "power",
     "before": null,

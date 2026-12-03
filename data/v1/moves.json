@@ -16114,7 +16114,7 @@
     "pp": 10,
     "contact": false,
     "protect": true,
-    "target": "single",
+    "target": "allOpponents",
     "description": {
       "ja": "サイコフィールド状態の効果を\n受けている場合\n威力が１．５倍になり\n相手全体を攻撃する。",
       "en": "If the user is under the effect of Psychic Terrain, this move’s\npower is boosted by 50% and its range extends to\nall opponents."

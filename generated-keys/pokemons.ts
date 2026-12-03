@@ -1271,3 +1271,4 @@ export type PokemonName =
   | "Terapagos-Stellar"
   | "Pecharunt"
   | "Meowstic-F-Mega"
+  | "Type:Null"
