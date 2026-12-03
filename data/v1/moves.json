@@ -931,7 +931,7 @@
     "pp": 10,
     "contact": false,
     "protect": true,
-    "target": "allAdjacent",
+    "target": "allOther",
     "sheerForce": true,
     "sound": true,
     "description": {
@@ -3524,7 +3524,7 @@
     "pp": 10,
     "contact": false,
     "protect": true,
-    "target": "allAdjacent",
+    "target": "allOther",
     "description": {
       "ja": "地中状態の相手には威力が２倍になる。\nグラスフィールド状態の時\n威力が１／２になる。",
       "en": "This move’s power is doubled against targets that have\nthe Underground status. When Grassy Terrain is active,\nthis move’s power is halved."
@@ -3575,7 +3575,7 @@
     "pp": 20,
     "contact": false,
     "protect": true,
-    "target": "allAdjacent",
+    "target": "allOther",
     "sheerForce": true,
     "description": {
       "ja": "相手の素早さを１段階下げる。\nグラスフィールド状態の時\n威力が１／２になる。",
@@ -3593,7 +3593,7 @@
     "pp": 5,
     "contact": false,
     "protect": true,
-    "target": "allAdjacent",
+    "target": "allOther",
     "description": {
       "ja": "使うと自分はひんしになる。",
       "en": "The user faints upon using this move."
@@ -4325,7 +4325,7 @@
     "pp": 5,
     "contact": false,
     "protect": true,
-    "target": "allAdjacent",
+    "target": "allOther",
     "description": {
       "ja": "使うと自分はひんしになる。",
       "en": "The user faints upon using this move."
@@ -5824,7 +5824,7 @@
     "pp": 15,
     "contact": false,
     "protect": true,
-    "target": "allAdjacent",
+    "target": "allOther",
     "description": {
       "ja": "水中状態の相手には\n威力が２倍になる。",
       "en": "This move’s power is doubled against targets that have the\nSubmerged status."
@@ -6466,7 +6466,7 @@
     "pp": 15,
     "contact": false,
     "protect": true,
-    "target": "allAdjacent",
+    "target": "allOther",
     "description": {
       "ja": "―",
       "en": "—"
@@ -6621,7 +6621,7 @@
     "pp": 10,
     "contact": false,
     "protect": true,
-    "target": "allAdjacent",
+    "target": "allOther",
     "sound": true,
     "description": {
       "ja": "―",
@@ -6974,7 +6974,7 @@
     "pp": 20,
     "contact": false,
     "protect": true,
-    "target": "allAdjacent",
+    "target": "allOther",
     "description": {
       "ja": "自分以外の場の全員の\n持っている道具を失わせる。",
       "en": "Causes all other Pokémon on the field to lose their held items."
@@ -7062,7 +7062,7 @@
     "pp": 15,
     "contact": false,
     "protect": true,
-    "target": "allAdjacent",
+    "target": "allOther",
     "sheerForce": true,
     "description": {
       "ja": "３０％の確率で相手をやけど状態にする。",
@@ -7169,7 +7169,7 @@
     "pp": 20,
     "contact": true,
     "protect": true,
-    "target": "allAdjacent",
+    "target": "allOther",
     "description": {
       "ja": "―",
       "en": "—"
@@ -7220,7 +7220,7 @@
     "pp": 15,
     "contact": false,
     "protect": true,
-    "target": "allAdjacent",
+    "target": "allOther",
     "sheerForce": true,
     "description": {
       "ja": "３０％の確率で相手をまひ状態にする。",
@@ -14022,7 +14022,7 @@
     "pp": 20,
     "contact": false,
     "protect": true,
-    "target": "allAdjacent",
+    "target": "allOther",
     "description": {
       "ja": "相手に与えたダメージの１／２\n自分のＨＰを回復する。",
       "en": "The user’s HP is restored by 1/2 of the damage dealt by\nthis move."
@@ -14401,7 +14401,7 @@
     "pp": 20,
     "contact": false,
     "protect": true,
-    "target": "allAdjacent",
+    "target": "allOther",
     "description": {
       "ja": "自分以外の場の全員を\nこんらん状態にする。",
       "en": "Confuses all other Pokémon on the field."
@@ -14874,7 +14874,7 @@
     "pp": 10,
     "contact": false,
     "protect": true,
-    "target": "allAdjacent",
+    "target": "allOther",
     "sheerForce": true,
     "description": {
       "ja": "１０％の確率で相手をどく状態にする。",
@@ -15350,7 +15350,7 @@
     "pp": 5,
     "contact": false,
     "protect": true,
-    "target": "allAdjacent",
+    "target": "allOther",
     "description": {
       "ja": "使うと自分はひんしになる。\nミストフィールド状態の効果を\n受けている場合\n威力が１．５倍になる。",
       "en": "If the user is under the effect of Misty Terrain, this move’s power\nis boosted by 50%. The user faints upon using this move."

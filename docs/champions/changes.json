@@ -997,14 +997,6 @@
   },
   {
     "master": "moves",
-    "key": "SparklingAria",
-    "field": "target",
-    "before": "allOther",
-    "after": "allAdjacent",
-    "source": "https://github.com/smogon/pokemon-showdown/tree/567c1cedddeaa2f35576005d3bfd526cf4f8a13e/data/mods/champions"
-  },
-  {
-    "master": "moves",
     "key": "Spite",
     "field": "power",
     "before": null,
@@ -1429,34 +1421,10 @@
   },
   {
     "master": "moves",
-    "key": "Earthquake",
-    "field": "target",
-    "before": "allOther",
-    "after": "allAdjacent",
-    "source": "https://github.com/smogon/pokemon-showdown/tree/567c1cedddeaa2f35576005d3bfd526cf4f8a13e/data/mods/champions"
-  },
-  {
-    "master": "moves",
     "key": "Flail",
     "field": "power",
     "before": null,
     "after": 0,
-    "source": "https://github.com/smogon/pokemon-showdown/tree/567c1cedddeaa2f35576005d3bfd526cf4f8a13e/data/mods/champions"
-  },
-  {
-    "master": "moves",
-    "key": "Bulldoze",
-    "field": "target",
-    "before": "allOther",
-    "after": "allAdjacent",
-    "source": "https://github.com/smogon/pokemon-showdown/tree/567c1cedddeaa2f35576005d3bfd526cf4f8a13e/data/mods/champions"
-  },
-  {
-    "master": "moves",
-    "key": "SelfDestruct",
-    "field": "target",
-    "before": "allOther",
-    "after": "allAdjacent",
     "source": "https://github.com/smogon/pokemon-showdown/tree/567c1cedddeaa2f35576005d3bfd526cf4f8a13e/data/mods/champions"
   },
   {
@@ -1601,14 +1569,6 @@
     "field": "power",
     "before": null,
     "after": 0,
-    "source": "https://github.com/smogon/pokemon-showdown/tree/567c1cedddeaa2f35576005d3bfd526cf4f8a13e/data/mods/champions"
-  },
-  {
-    "master": "moves",
-    "key": "Explosion",
-    "field": "target",
-    "before": "allOther",
-    "after": "allAdjacent",
     "source": "https://github.com/smogon/pokemon-showdown/tree/567c1cedddeaa2f35576005d3bfd526cf4f8a13e/data/mods/champions"
   },
   {
@@ -1909,14 +1869,6 @@
   },
   {
     "master": "moves",
-    "key": "Surf",
-    "field": "target",
-    "before": "allOther",
-    "after": "allAdjacent",
-    "source": "https://github.com/smogon/pokemon-showdown/tree/567c1cedddeaa2f35576005d3bfd526cf4f8a13e/data/mods/champions"
-  },
-  {
-    "master": "moves",
     "key": "WorrySeed",
     "field": "power",
     "before": null,
@@ -2061,14 +2013,6 @@
   },
   {
     "master": "moves",
-    "key": "PetalBlizzard",
-    "field": "target",
-    "before": "allOther",
-    "after": "allAdjacent",
-    "source": "https://github.com/smogon/pokemon-showdown/tree/567c1cedddeaa2f35576005d3bfd526cf4f8a13e/data/mods/champions"
-  },
-  {
-    "master": "moves",
     "key": "Roost",
     "field": "power",
     "before": null,
@@ -2081,14 +2025,6 @@
     "field": "power",
     "before": null,
     "after": 0,
-    "source": "https://github.com/smogon/pokemon-showdown/tree/567c1cedddeaa2f35576005d3bfd526cf4f8a13e/data/mods/champions"
-  },
-  {
-    "master": "moves",
-    "key": "Boomburst",
-    "field": "target",
-    "before": "allOther",
-    "after": "allAdjacent",
     "source": "https://github.com/smogon/pokemon-showdown/tree/567c1cedddeaa2f35576005d3bfd526cf4f8a13e/data/mods/champions"
   },
   {
@@ -2157,30 +2093,6 @@
   },
   {
     "master": "moves",
-    "key": "CorrosiveGas",
-    "field": "target",
-    "before": "allOther",
-    "after": "allAdjacent",
-    "source": "https://github.com/smogon/pokemon-showdown/tree/567c1cedddeaa2f35576005d3bfd526cf4f8a13e/data/mods/champions"
-  },
-  {
-    "master": "moves",
-    "key": "LavaPlume",
-    "field": "target",
-    "before": "allOther",
-    "after": "allAdjacent",
-    "source": "https://github.com/smogon/pokemon-showdown/tree/567c1cedddeaa2f35576005d3bfd526cf4f8a13e/data/mods/champions"
-  },
-  {
-    "master": "moves",
-    "key": "BrutalSwing",
-    "field": "target",
-    "before": "allOther",
-    "after": "allAdjacent",
-    "source": "https://github.com/smogon/pokemon-showdown/tree/567c1cedddeaa2f35576005d3bfd526cf4f8a13e/data/mods/champions"
-  },
-  {
-    "master": "moves",
     "key": "Glare",
     "field": "power",
     "before": null,
@@ -2201,14 +2113,6 @@
     "field": "power",
     "before": null,
     "after": 0,
-    "source": "https://github.com/smogon/pokemon-showdown/tree/567c1cedddeaa2f35576005d3bfd526cf4f8a13e/data/mods/champions"
-  },
-  {
-    "master": "moves",
-    "key": "Discharge",
-    "field": "target",
-    "before": "allOther",
-    "after": "allAdjacent",
     "source": "https://github.com/smogon/pokemon-showdown/tree/567c1cedddeaa2f35576005d3bfd526cf4f8a13e/data/mods/champions"
   },
   {
@@ -2837,14 +2741,6 @@
   },
   {
     "master": "moves",
-    "key": "ParabolicCharge",
-    "field": "target",
-    "before": "allOther",
-    "after": "allAdjacent",
-    "source": "https://github.com/smogon/pokemon-showdown/tree/567c1cedddeaa2f35576005d3bfd526cf4f8a13e/data/mods/champions"
-  },
-  {
-    "master": "moves",
     "key": "PowerSplit",
     "field": "power",
     "before": null,
@@ -2933,22 +2829,6 @@
   },
   {
     "master": "moves",
-    "key": "TeeterDance",
-    "field": "target",
-    "before": "allOther",
-    "after": "allAdjacent",
-    "source": "https://github.com/smogon/pokemon-showdown/tree/567c1cedddeaa2f35576005d3bfd526cf4f8a13e/data/mods/champions"
-  },
-  {
-    "master": "moves",
-    "key": "SludgeWave",
-    "field": "target",
-    "before": "allOther",
-    "after": "allAdjacent",
-    "source": "https://github.com/smogon/pokemon-showdown/tree/567c1cedddeaa2f35576005d3bfd526cf4f8a13e/data/mods/champions"
-  },
-  {
-    "master": "moves",
     "key": "HeavySlam",
     "field": "power",
     "before": null,
@@ -2977,14 +2857,6 @@
     "field": "pp",
     "before": 30,
     "after": 20,
-    "source": "https://github.com/smogon/pokemon-showdown/tree/567c1cedddeaa2f35576005d3bfd526cf4f8a13e/data/mods/champions"
-  },
-  {
-    "master": "moves",
-    "key": "MistyExplosion",
-    "field": "target",
-    "before": "allOther",
-    "after": "allAdjacent",
     "source": "https://github.com/smogon/pokemon-showdown/tree/567c1cedddeaa2f35576005d3bfd526cf4f8a13e/data/mods/champions"
   },
   {
