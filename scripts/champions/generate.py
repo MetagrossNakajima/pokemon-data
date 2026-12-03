@@ -112,7 +112,8 @@ for kind, namefile, descfile in [('abilities','tokusei','tokuseiinfo_syn'),('mov
         entry['description'] = {lang: tables[lang].get(ident(entry['en']) if lang == 'en' else entry['ja'], '') for lang in ['ja','en']}
 
 # Showdown resolves the Champions PP cap and all inherited move fields.
-targets = {'normal':'single','adjacentFoe':'single','any':'single','allAdjacent':'allAdjacent',
+# Preserve the v1 target name used by existing spread-damage consumers.
+targets = {'normal':'single','adjacentFoe':'single','any':'single','allAdjacent':'allOther',
            'allAdjacentFoes':'allOpponents','all':'all','self':'self','adjacentAlly':'oneAlly',
            'adjacentAllyOrSelf':'userOrAlly','allies':'allAllies','allySide':'userField',
            'allyTeam':'allAllies','foeSide':'opponentField','randomNormal':'randomOpponent',
