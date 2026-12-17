@@ -23,6 +23,7 @@ def write(path, value):
 def ident(value):
     return re.sub('[^a-z0-9]', '', value.lower())
 
+@lru_cache(maxsize=None)
 def commit(path):
     return subprocess.check_output(['git', '-C', str(path), 'rev-parse', 'HEAD'], text=True).strip()
 
@@ -112,20 +113,59 @@ for kind, namefile, descfile in [('abilities','tokusei','tokuseiinfo_syn'),('mov
         entry['description'] = {lang: tables[lang].get(ident(entry['en']) if lang == 'en' else entry['ja'], '') for lang in ['ja','en']}
 
 # Showdown resolves the Champions PP cap and all inherited move fields.
-# Preserve the v1 target name used by existing spread-damage consumers.
-targets = {'normal':'single','adjacentFoe':'single','any':'single','allAdjacent':'allOther',
+
+targets = {'normal':'single','adjacentFoe':'single','any':'single','allAdjacent':'allAdjacent',
            'allAdjacentFoes':'allOpponents','all':'all','self':'self','adjacentAlly':'oneAlly',
            'adjacentAllyOrSelf':'userOrAlly','allies':'allAllies','allySide':'userField',
            'allyTeam':'allAllies','foeSide':'opponentField','randomNormal':'randomOpponent',
            'scripted':'varies'}
+# Conditional effects represented by callbacks in Showdown are not serialized.
+DOUBLE_POWER = {
+    "Avalanche": "hitByTarget",
+    "Revenge": "hitByTarget",
+    "Payback": "targetActed",
+    "Assurance": "targetDamaged",
+    "FishiousRend": "first",
+    "BoltBeak": "first",
+    "LashOut": "statLowered",
+    "Retaliate": "allyFainted",
+    "StompingTantrum": "moveFailed",
+    "TemperFlare": "moveFailed",
+    "Brine": "halfHp",
+    "Venoshock": "poisoned",
+    "BarbBarrage": "poisoned",
+    "InfernalParade": "statused",
+    "Hex": "statused",
+    "Facade": "userStatused"
+}
+EXTRA_TYPE = {'FlyingPress': 'Flying'}
 for key, sid in mapped['moves'].items():
     move = source['moves'][sid]
     entry = masters['moves'][key]
     entry['champions'] = move['isNonstandard'] is None
+    attributes = {
+        'priority': move['priority'],
+        'alwaysCrit': move.get('willCrit') or None,
+        'ignoreDefensive': move.get('ignoreDefensive') or None,
+        'offensiveStat': (move.get('overrideOffensiveStat') or '').capitalize() or None,
+        'defensiveStat': (move.get('overrideDefensiveStat') or '').capitalize() or None,
+        'offensiveSource': 'defender' if move.get('overrideOffensivePokemon') == 'target' else None,
+        'doublePowerCondition': DOUBLE_POWER.get(key),
+        'additionalEffectivenessType': EXTRA_TYPE.get(key),
+    }
+    if entry['champions']:
+        flags = move['flags']
+        attributes.update({name: True if flags.get(flag) else None for name, flag in
+                           [('punch','punch'), ('sound','sound'), ('sharpness','slicing'),
+                            ('bite','bite'), ('pulse','pulse')]})
+        attributes['recoil'] = True if move.get('recoil') or move.get('hasCrashDamage') else None
+        attributes['sheerForce'] = True if move.get('secondaries') or move.get('hasSheerForceBoost') else None
+    for field, value in attributes.items():
+        update('moves', key, field, value)
+        if value is None:
+            entry.pop(field, None)
     if not entry['champions']: continue
-    # v1 consumers use target to offer doubles spread damage; they do not resolve
-    # Showdown's conditional target override under Psychic Terrain.
-    target = 'allOpponents' if key == 'ExpandingForce' else targets[move['target']]
+    target = targets[move['target']]
     for field,value in [('type',move['type']),('power',move['basePower']),('accuracy',None if move['accuracy'] is True else move['accuracy']),('pp',move['pp']),('category',move['category'].lower()),('target',target),('contact',bool(move['flags'].get('contact')))]:
         update('moves',key,field,value)
     if not entry['description']['en']:
