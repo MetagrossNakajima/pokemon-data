@@ -9651,7 +9651,8 @@
       "en": "This move’s power is doubled if the user isn’t holding an item."
     },
     "champions": true,
-    "priority": 0
+    "priority": 0,
+    "doublePowerCondition": "noItem"
   },
   "GearUp": {
     "ja": "アシストギア",

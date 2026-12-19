@@ -15,6 +15,7 @@ assert moves['RockSlide']['target'] == 'allOpponents'
 assert moves['BulletPunch']['punch'] and moves['UpperHand']['sheerForce']
 assert 'punch' not in moves['UpperHand'] and 'sheerForce' not in moves['BulletPunch']
 assert moves['BodyPress']['offensiveStat'] == 'Def'
+assert moves['Acrobatics']['doublePowerCondition'] == 'noItem'
 assert moves['FoulPlay']['offensiveSource'] == 'defender'
 assert moves['Psyshock']['defensiveStat'] == 'Def'
 assert moves['SacredSword']['ignoreDefensive']
