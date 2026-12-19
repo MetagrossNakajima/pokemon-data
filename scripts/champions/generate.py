@@ -121,6 +121,7 @@ targets = {'normal':'single','adjacentFoe':'single','any':'single','allAdjacent'
            'scripted':'varies'}
 # Conditional effects represented by callbacks in Showdown are not serialized.
 DOUBLE_POWER = {
+    "Acrobatics": "noItem",
     "Avalanche": "hitByTarget",
     "Revenge": "hitByTarget",
     "Payback": "targetActed",

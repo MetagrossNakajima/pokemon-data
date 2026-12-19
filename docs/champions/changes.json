@@ -6765,6 +6765,14 @@
   },
   {
     "master": "moves",
+    "key": "Acrobatics",
+    "field": "doublePowerCondition",
+    "before": null,
+    "after": "noItem",
+    "source": "https://github.com/smogon/pokemon-showdown/tree/567c1cedddeaa2f35576005d3bfd526cf4f8a13e/data/mods/champions"
+  },
+  {
+    "master": "moves",
     "key": "GearUp",
     "field": "priority",
     "before": null,
