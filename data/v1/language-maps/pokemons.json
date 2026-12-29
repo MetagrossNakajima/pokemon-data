@@ -359,7 +359,7 @@
     "ja": "サンドパン(アローラ)",
     "en": "Sandslash-Alola"
   },
-  "Nidoran♀": {
+  "Nidoran-F": {
     "ja": "ニドラン♀",
     "en": "Nidoran♀",
     "fr": "Nidoran♀",
@@ -392,7 +392,7 @@
     "zhCn": "尼多后",
     "zhTw": "尼多后"
   },
-  "Nidoran♂": {
+  "Nidoran-M": {
     "ja": "ニドラン♂",
     "en": "Nidoran♂",
     "fr": "Nidoran♂",
@@ -8182,7 +8182,7 @@
     "en": "Meowstic-F"
   },
   "Meowstic-Mega": {
-    "ja": "メガニャオニクス",
+    "ja": "メガニャオニクス（オス）",
     "en": "Meowstic-Mega"
   },
   "Honedge": {
@@ -11698,7 +11698,7 @@
     "en": "Tatsugiri-Stretchy"
   },
   "Tatsugiri-Mega": {
-    "ja": "メガシャリタツ",
+    "ja": "メガシャリタツ(オレンジ)",
     "en": "Tatsugiri-Mega"
   },
   "Annihilape": {
@@ -12249,5 +12249,13 @@
   "Meowstic-F-Mega": {
     "ja": "メガニャオニクス（メス）",
     "en": "Meowstic-F-Mega"
+  },
+  "Tatsugiri-Droopy-Mega": {
+    "ja": "メガシャリタツ(ピンク)",
+    "en": "Tatsugiri-Droopy-Mega"
+  },
+  "Tatsugiri-Stretchy-Mega": {
+    "ja": "メガシャリタツ(黄色)",
+    "en": "Tatsugiri-Stretchy-Mega"
   }
 }

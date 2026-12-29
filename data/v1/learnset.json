@@ -1106,10 +1106,10 @@
   "Sandshrew-Alola": [],
   "Sandslash": [],
   "Sandslash-Alola": [],
-  "Nidoran♀": [],
+  "Nidoran-F": [],
   "Nidorina": [],
   "Nidoqueen": [],
-  "Nidoran♂": [],
+  "Nidoran-M": [],
   "Nidorino": [],
   "Nidoking": [],
   "Clefairy": [],
@@ -23197,5 +23197,7 @@
     "WonderRoom",
     "Yawn",
     "ZenHeadbutt"
-  ]
+  ],
+  "Tatsugiri-Droopy-Mega": [],
+  "Tatsugiri-Stretchy-Mega": []
 }

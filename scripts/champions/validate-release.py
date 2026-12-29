@@ -7,6 +7,12 @@ data = {name: json.loads((root/f'data/v1/{name}.json').read_text()) for name in 
 data['learnsets'] = json.loads((root/'data/v1/learnset.json').read_text())
 data['typeChart'] = json.loads((root/'data/v1/type-chart.json').read_text())
 assert 'TypeNull' in data['pokemons'] and 'Type:Null' not in data['pokemons']
+languages = json.loads((root/'data/v1/language-maps/pokemons.json').read_text())
+for key, symbol in [('Nidoran-F', '♀'), ('Nidoran-M', '♂')]:
+    assert data['pokemons'][key]['en'] == languages[key]['en'] == 'Nidoran' + symbol
+    assert 'Nidoran' + symbol not in data['pokemons']
+    for version in ['v2', 'champions']:
+        assert (root/f'icons/{version}/pokemons/{key}.webp').is_file()
 assert data['moves']['ExpandingForce']['target'] == 'single'
 moves = data['moves']
 assert len(moves) == 929
@@ -43,6 +49,13 @@ assert data['moves']['Protect']['pp']==5
 assert data['learnsets']['Meowstic'] != data['learnsets']['Meowstic-F']
 assert data['learnsets']['Meowstic-Mega'] == data['learnsets']['Meowstic']
 assert data['learnsets']['Meowstic-F-Mega'] == data['learnsets']['Meowstic-F']
+for base in ['Meowstic', 'Meowstic-F', 'Tatsugiri', 'Tatsugiri-Droopy', 'Tatsugiri-Stretchy']:
+    key = base + '-Mega'
+    mega = data['pokemons'][key]
+    assert mega['baseForm'] == base and mega['formType'] == 'mega'
+    assert mega['abilities'] and languages[key]['ja'] == mega['ja']
+    for version in ['v2', 'champions']:
+        assert (root/f'icons/{version}/pokemons/{key}.webp').is_file()
 assert len(data['typeChart'])==18
 assert data['typeChart'].keys() == data['types'].keys()
 for row in data['typeChart'].values():
