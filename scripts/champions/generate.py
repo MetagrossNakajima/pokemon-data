@@ -34,8 +34,9 @@ masters = {name: json.loads(subprocess.check_output(['git','-C',str(ROOT),'show'
 for relative in ['data/v1/pokemons.json','data/v1/language-maps/pokemons.json','generated-keys/pokemons.ts','language-map/pokemon-maps.ts']:
     path = ROOT / relative
     path.write_text(path.read_text().replace('"Type:Null"', '"TypeNull"'))
-masters['pokemons'] = {('TypeNull' if k == 'Type:Null' else k):v for k,v in masters['pokemons'].items()}
-aliases = {'Nidoran♀':'nidoranf','Nidoran♂':'nidoranm','Arceus-Normal':'arceus',
+baseline_keys = {'Type:Null': 'TypeNull', 'Nidoran♀': 'Nidoran-F', 'Nidoran♂': 'Nidoran-M'}
+masters['pokemons'] = {baseline_keys.get(k, k):v for k,v in masters['pokemons'].items()}
+aliases = {'Arceus-Normal':'arceus',
            'Meowstic-Mega':'meowsticmmega','Urshifu-Single-Strike':'urshifu',
            'Tatsugiri-Mega':'tatsugiricurlymega','Terapagos-Normal':'terapagos','Terapagos':'terapagosterastal'}
 # The existing male mega key is retained; the female form has a separate learnset.
@@ -43,6 +44,19 @@ if 'Meowstic-F-Mega' not in masters['pokemons']:
     p = dict(masters['pokemons']['Meowstic-Mega'])
     p.update(en='Meowstic-F-Mega', ja='メガニャオニクス（メス）', baseForm='Meowstic-F')
     masters['pokemons']['Meowstic-F-Mega'] = p
+
+mega_names = {
+    'Meowstic-Mega': 'メガニャオニクス（オス）',
+    'Tatsugiri-Mega': 'メガシャリタツ(オレンジ)',
+    'Tatsugiri-Droopy-Mega': 'メガシャリタツ(ピンク)',
+    'Tatsugiri-Stretchy-Mega': 'メガシャリタツ(黄色)',
+}
+pokemon = masters['pokemons']
+for key, ja in mega_names.items():
+    if key.startswith('Tatsugiri'):
+        pokemon[key] = dict(pokemon['Tatsugiri-Mega'], baseForm=key.removesuffix('-Mega'),
+                            abilities=['SpecialOrder'], height=0.3)
+    pokemon[key].update(ja=ja, en=key)
 
 mapped = {}
 for kind, table in [('pokemons','species'), ('moves','moves')]:
@@ -111,6 +125,15 @@ for kind, namefile, descfile in [('abilities','tokusei','tokuseiinfo_syn'),('mov
         tables[lang] = {ident(x['OriginalText']) if lang == 'en' else x['OriginalText']: descriptions.get(x['LabelName'].split('_')[-1], '') for x in names}
     for key, entry in masters[kind].items():
         entry['description'] = {lang: tables[lang].get(ident(entry['en']) if lang == 'en' else entry['ja'], '') for lang in ['ja','en']}
+
+# Special Order is absent from the pinned M-C text and species data.
+masters['abilities']['SpecialOrder'] = {
+    'ja': 'とくじょう', 'en': 'Special Order',
+    'description': {
+        'ja': '場に出るたびに自分の特攻が1段階上がる。',
+        'en': 'Raises this Pokémon’s Special Attack by one stage each time it enters battle.',
+    },
+}
 
 # Showdown resolves the Champions PP cap and all inherited move fields.
 
@@ -183,10 +206,12 @@ for key,p in masters['pokemons'].items():
 for kind,data in masters.items(): write(ROOT/f'data/v1/{kind}.json',data)
 language_file = ROOT/'data/v1/language-maps/pokemons.json'
 languages = read(language_file)
-languages['Meowstic-F-Mega'] = {lang:masters['pokemons']['Meowstic-F-Mega'][lang] for lang in ['ja','en']}
+for key in ['Meowstic-F-Mega', *mega_names]:
+    languages[key] = {lang:masters['pokemons'][key][lang] for lang in ['ja','en']}
 write(language_file, languages)
 ability_languages = read(ROOT/'data/v1/language-maps/abilities.json')
 ability_languages['WaveShield']['en'] = 'Aura Guard'
+ability_languages['SpecialOrder'] = {lang:masters['abilities']['SpecialOrder'][lang] for lang in ['ja','en']}
 write(ROOT/'data/v1/language-maps/abilities.json', ability_languages)
 write(ROOT/'data/v1/learnset.json',learnsets)
 chart = {defense: {attack: {0:1,1:2,2:0.5,3:0}[source['typeChart'][defense.lower()]['damageTaken'][attack]] for attack in masters['types']} for defense in masters['types']}

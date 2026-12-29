@@ -315,3 +315,4 @@ export type AbilityName =
   | "FireMane"
   | "Eelevate"
   | "WaveShield"
+  | "SpecialOrder"

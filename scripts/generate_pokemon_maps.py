@@ -35,7 +35,7 @@ def generate_pokemon_maps_from_csv(csv_path, output_path):
             en_text = row[1].strip()  # 英語は2列目 (index 1)
             
             # keyは英語名からスペースを除去
-            key = en_text.replace(' ', '')
+            key = en_text.replace(' ', '').replace('♀', '-F').replace('♂', '-M')
             
             for i, (lang_code, _) in enumerate(languages):
                 source_text = row[i].strip()

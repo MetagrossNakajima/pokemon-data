@@ -935,7 +935,7 @@
     "weight": 55.0,
     "champions": false
   },
-  "Nidoran♀": {
+  "Nidoran-F": {
     "pokedex": 29,
     "formType": "base",
     "ja": "ニドラン♀",
@@ -1005,7 +1005,7 @@
     "weight": 60.0,
     "champions": false
   },
-  "Nidoran♂": {
+  "Nidoran-M": {
     "pokedex": 32,
     "formType": "base",
     "ja": "ニドラン♂",
@@ -19754,7 +19754,7 @@
     "pokedex": 678,
     "formType": "mega",
     "baseForm": "Meowstic",
-    "ja": "メガニャオニクス",
+    "ja": "メガニャオニクス（オス）",
     "en": "Meowstic-Mega",
     "HP": 74,
     "Atk": 48,
@@ -27846,7 +27846,7 @@
     "pokedex": 978,
     "formType": "mega",
     "baseForm": "Tatsugiri",
-    "ja": "メガシャリタツ",
+    "ja": "メガシャリタツ(オレンジ)",
     "en": "Tatsugiri-Mega",
     "HP": 68,
     "Atk": 65,
@@ -27858,8 +27858,10 @@
       "Dragon",
       "Water"
     ],
-    "abilities": [],
-    "height": 0.6,
+    "abilities": [
+      "SpecialOrder"
+    ],
+    "height": 0.3,
     "weight": 24.0,
     "champions": false
   },
@@ -29096,5 +29098,51 @@
     "height": 0.8,
     "weight": 10.1,
     "champions": true
+  },
+  "Tatsugiri-Droopy-Mega": {
+    "pokedex": 978,
+    "formType": "mega",
+    "baseForm": "Tatsugiri-Droopy",
+    "ja": "メガシャリタツ(ピンク)",
+    "en": "Tatsugiri-Droopy-Mega",
+    "HP": 68,
+    "Atk": 65,
+    "Def": 90,
+    "Spa": 135,
+    "Spd": 125,
+    "Spe": 92,
+    "types": [
+      "Dragon",
+      "Water"
+    ],
+    "abilities": [
+      "SpecialOrder"
+    ],
+    "height": 0.3,
+    "weight": 24.0,
+    "champions": false
+  },
+  "Tatsugiri-Stretchy-Mega": {
+    "pokedex": 978,
+    "formType": "mega",
+    "baseForm": "Tatsugiri-Stretchy",
+    "ja": "メガシャリタツ(黄色)",
+    "en": "Tatsugiri-Stretchy-Mega",
+    "HP": 68,
+    "Atk": 65,
+    "Def": 90,
+    "Spa": 135,
+    "Spd": 125,
+    "Spe": 92,
+    "types": [
+      "Dragon",
+      "Water"
+    ],
+    "abilities": [
+      "SpecialOrder"
+    ],
+    "height": 0.3,
+    "weight": 24.0,
+    "champions": false
   }
 }
