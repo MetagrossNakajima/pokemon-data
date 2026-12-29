@@ -27859,8 +27859,7 @@
       "Water"
     ],
     "abilities": [
-      "Commander",
-      "StormDrain"
+      "SpecialOrder"
     ],
     "height": 0.3,
     "weight": 24.0,
@@ -29117,8 +29116,7 @@
       "Water"
     ],
     "abilities": [
-      "Commander",
-      "StormDrain"
+      "SpecialOrder"
     ],
     "height": 0.3,
     "weight": 24.0,
@@ -29141,8 +29139,7 @@
       "Water"
     ],
     "abilities": [
-      "Commander",
-      "StormDrain"
+      "SpecialOrder"
     ],
     "height": 0.3,
     "weight": 24.0,

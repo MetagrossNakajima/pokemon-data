@@ -3434,5 +3434,9 @@
   "WaveShield": {
     "ja": "はどうのぼうご",
     "en": "Aura Guard"
+  },
+  "SpecialOrder": {
+    "ja": "とくじょう",
+    "en": "Special Order"
   }
 }

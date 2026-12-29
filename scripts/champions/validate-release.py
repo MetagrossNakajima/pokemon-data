@@ -44,6 +44,8 @@ for key,m in data['moves'].items():
         assert flag not in m or m[flag] is True, (key,flag)
     assert m['type'] in data['types'],key
     assert 'ja' in m['description'] and 'en' in m['description'],key
+assert data['abilities']['SpecialOrder']['ja'] == 'とくじょう'
+assert data['abilities']['SpecialOrder']['en'] == 'Special Order'
 assert data['abilities']['WaveShield']['en']=='Aura Guard'
 assert data['moves']['Protect']['pp']==5
 assert data['learnsets']['Meowstic'] != data['learnsets']['Meowstic-F']
@@ -53,7 +55,12 @@ for base in ['Meowstic', 'Meowstic-F', 'Tatsugiri', 'Tatsugiri-Droopy', 'Tatsugi
     key = base + '-Mega'
     mega = data['pokemons'][key]
     assert mega['baseForm'] == base and mega['formType'] == 'mega'
-    assert mega['abilities'] and languages[key]['ja'] == mega['ja']
+    assert languages[key]['ja'] == mega['ja']
+    if base.startswith('Tatsugiri'):
+        assert mega['abilities'] == ['SpecialOrder']
+        assert data['pokemons'][base]['abilities'] == ['Commander', 'StormDrain']
+    else:
+        assert mega['abilities'] == ['Trace']
     for version in ['v2', 'champions']:
         assert (root/f'icons/{version}/pokemons/{key}.webp').is_file()
 assert len(data['typeChart'])==18

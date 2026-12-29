@@ -2502,5 +2502,13 @@
       "ja": "接触技で受けるダメージが半減する。",
       "en": "Halves the damage the Pokémon takes from contact moves."
     }
+  },
+  "SpecialOrder": {
+    "ja": "とくじょう",
+    "en": "Special Order",
+    "description": {
+      "ja": "場に出るたびに自分の特攻が1段階上がる。",
+      "en": "Raises this Pokémon’s Special Attack by one stage each time it enters battle."
+    }
   }
 }
